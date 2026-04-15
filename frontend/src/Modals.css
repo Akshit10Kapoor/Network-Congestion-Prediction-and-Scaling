@@ -1,0 +1,351 @@
+/* ── Modal Overlay ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(61, 30, 10, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+  animation: overlayIn 0.18s ease;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Modal Box ── */
+.modal-box {
+  background: linear-gradient(145deg, #ffffff 0%, #fffaf4 100%);
+  border: 1px solid #f5d9b0;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 760px;
+  padding: 2.5rem 2.5rem 3rem;
+  position: relative;
+  animation: boxIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 24px 80px rgba(180, 100, 30, 0.18);
+}
+
+.modal-box--small {
+  max-width: 420px;
+}
+
+.modal-box--people {
+  max-width: 640px;
+}
+
+@keyframes boxIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Close Button ── */
+.modal-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: #fde8c8;
+  border: 1px solid #f5c990;
+  color: #a06030;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+.modal-close:hover {
+  background: #f5c990;
+  color: #7c3d0f;
+}
+
+/* ── Typography ── */
+.modal-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #7c3d0f;
+  margin: 0 0 1.1rem;
+  letter-spacing: -0.3px;
+}
+
+.modal-section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #c46a10;
+  margin: 1.8rem 0 0.65rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid #fde8c8;
+}
+
+.modal-intro {
+  color: #7c4e28;
+  line-height: 1.7;
+  margin-bottom: 0.5rem;
+  font-size: 0.94rem;
+}
+
+/* ── Concept Cards Grid ── */
+.modal-concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.modal-concept-card {
+  background: linear-gradient(135deg, #fff3e4 0%, #fde8cc 100%);
+  border: 1px solid #f5d9b0;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.modal-concept-card .concept-icon {
+  font-size: 1.4rem;
+}
+
+.modal-concept-card strong {
+  color: #7c3d0f;
+  font-size: 0.9rem;
+}
+
+.modal-concept-card p {
+  color: #a06030;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Steps & Lists ── */
+.modal-steps,
+.modal-list,
+.modal-references {
+  color: #7c4e28;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  padding-left: 1.4rem;
+  margin: 0.4rem 0 0;
+}
+
+.modal-steps li,
+.modal-list li,
+.modal-references li {
+  margin-bottom: 0.35rem;
+}
+
+.modal-steps strong,
+.modal-list strong {
+  color: #5c2e0a;
+}
+
+.modal-references a {
+  color: #c46a10;
+  text-decoration: none;
+}
+.modal-references a:hover {
+  text-decoration: underline;
+}
+
+/* ── Congestion Level Badges ── */
+.modal-levels {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.level-badge {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff8f0;
+}
+
+.level-badge.low      { background: #2e9e62; }
+.level-badge.medium   { background: #d98a18; }
+.level-badge.high     { background: #c44a28; }
+.level-badge.critical { background: #a0180a; }
+
+/* ── Video ── */
+.modal-video-wrapper {
+  margin-top: 0.6rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #3d2e1e;
+  aspect-ratio: 16/9;
+  border: 1px solid #f5d9b0;
+}
+
+.modal-video-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.modal-video-caption {
+  font-size: 0.78rem;
+  color: #b08050;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-style: italic;
+}
+
+/* ── People Cards ── */
+.people-grid {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 1rem 0 0.5rem;
+}
+
+.people-grid--single {
+  justify-content: center;
+}
+
+.person-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #fff3e4 0%, #fde8cc 100%);
+  border: 1px solid #f5d9b0;
+  border-radius: 14px;
+  padding: 1.5rem 2rem;
+  min-width: 180px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.person-card:hover {
+  border-color: #e8a050;
+  box-shadow: 0 4px 16px rgba(200, 120, 40, 0.15);
+}
+
+.person-card--guide {
+  min-width: 200px;
+}
+
+.person-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #e89040;
+  background: #fde8c8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.person-avatar--guide {
+  width: 100px;
+  height: 100px;
+  border-color: #2e9e62;
+}
+
+.person-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-fallback {
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.person-name {
+  color: #5c2e0a;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.person-id {
+  color: #a06030;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: #f5d9b0;
+  margin: 1.5rem 0;
+}
+
+/* ── Nav Buttons ── */
+.nav-buttons {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid #e8c090;
+  color: #a06030;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.2px;
+}
+
+.nav-btn:hover {
+  background: #fde8c8;
+  color: #7c3d0f;
+  border-color: #e8a050;
+  box-shadow: 0 2px 8px rgba(200, 120, 40, 0.12);
+}
+
+.nav-btn--download {
+  border-color: #d97c1a;
+  color: #c46a10;
+  background: linear-gradient(135deg, #fff3e4, #fde8cc);
+}
+
+.nav-btn--download:hover {
+  background: linear-gradient(135deg, #fde8cc, #f5c990);
+  color: #7c3d0f;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .modal-box {
+    padding: 1.5rem 1.2rem 2rem;
+  }
+  .modal-concept-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-title {
+    font-size: 1.15rem;
+    padding-right: 2rem;
+  }
+  .nav-buttons {
+    gap: 0.3rem;
+  }
+  .nav-btn {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+  }
+}

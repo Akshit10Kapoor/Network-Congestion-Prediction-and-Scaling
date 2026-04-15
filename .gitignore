@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ML models and data
+ml-service/trained_models/*.pkl
+ml-service/*.csv
+ml-service/training_data.csv
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# Docker
+.dockerignore
+
+# Testing
+coverage/
+.nyc_output/
+*.test.js
+
+# Misc
+.cache/
+temp/
+tmp/
